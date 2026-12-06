@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dsh-raw-html · 示例橱窗</title>
+<style>
+  :root {
+    color-scheme: light;
+    --dsw-alias-bg-overlay: #fff;
+    --dsw-alias-border-l1: rgba(0, 0, 0, .08);
+    --dsw-alias-border-l2: rgba(0, 0, 0, .12);
+    --dsw-alias-label-primary: #111;
+    --dsw-alias-label-secondary: #555;
+    --dsw-alias-label-tertiary: #777;
+    --dsw-alias-button-primary-fill: #0d1f33;
+    --dsw-alias-label-primary-inverted: #fff;
+    --dsw-alias-interactive-bg-hover: rgba(0, 0, 0, .06);
+    --dsl-web-radius: 12px;
+    --desk: #efece6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--desk);
+    color: var(--dsw-alias-label-primary);
+    font-family: "WenQuanYi Micro Hei", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 48px; }
+  .top {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .mark {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--dsw-alias-button-primary-fill);
+    color: var(--dsw-alias-label-primary-inverted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  h1 { font-size: 22px; line-height: 1.2; margin: 0 0 6px; font-weight: 700; }
+  .lede { margin: 0; max-width: 62ch; color: var(--dsw-alias-label-secondary); font-size: 13px; }
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .sample {
+    background: var(--dsw-alias-bg-overlay);
+    border: 1px solid var(--dsw-alias-border-l1);
+    border-radius: var(--dsl-web-radius);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .06);
+    padding: 12px;
+    min-width: 0;
+  }
+  .sample-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .sample-head h2 { margin: 0; font-size: 14px; font-weight: 650; }
+  .sample-head p { margin: 2px 0 0; font-size: 11px; letter-spacing: .04em; color: var(--dsw-alias-label-tertiary); }
+  .actions { display: flex; gap: 6px; flex: none; }
+  .btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--dsw-alias-border-l2);
+    background: var(--dsw-alias-interactive-bg-hover);
+    color: var(--dsw-alias-label-primary);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn:hover { background: rgba(0, 0, 0, .1); }
+  .btn:focus-visible, .stage:focus-visible {
+    outline: 2px solid var(--dsw-alias-button-primary-fill);
+    outline-offset: 2px;
+  }
+  .sample[data-mode="source"] .btn:not(.btn-quiet) {
+    background: var(--dsw-alias-button-primary-fill);
+    color: var(--dsw-alias-label-primary-inverted);
+    border-color: transparent;
+  }
+  .stage {
+    cursor: pointer;
+    border-radius: 10px;
+    min-height: 120px;
+  }
+  .stage.is-source { cursor: auto; }
+  .source {
+    margin: 0;
+    max-height: 320px;
+    overflow: auto;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f7f4ee;
+    color: #1f1e1c;
+    font-family: ui-monospace, "Noto Sans Mono", monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .shut {
+    padding: 28px;
+    background: var(--dsw-alias-bg-overlay);
+    border: 1px solid var(--dsw-alias-border-l1);
+    border-radius: var(--dsl-web-radius);
+  }
+  .shut h2 { margin: 0 0 8px; font-size: 16px; }
+  .shut p { margin: 0; color: var(--dsw-alias-label-secondary); }
+  #toast {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--dsw-alias-button-primary-fill);
+    color: var(--dsw-alias-label-primary-inverted);
+    font-size: 12px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .28);
+  }
+  @media (max-width: 860px) {
+    .gallery { grid-template-columns: 1fr; }
+    .top { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="mark" aria-hidden="true">&lt;/&gt; 渲染</div>
+      <div>
+        <h1>示例橱窗</h1>
+        <p class="lede">开发预览。点一张示例，在界面和源码之间切换，再用「复制 HTML」拿走那段源码。四则都是示例，不是真实会话。渲染用仓库里的 v6 渲染器。</p>
+      </div>
+    </header>
+    <div id="shut" class="shut" hidden>
+      <h2>橱窗已关闭</h2>
+      <p>去掉地址栏里的 <code>showcase=0</code> 即可再看。这个预览不进聊天，也不改渲染器。</p>
+    </div>
+    <main id="gallery" class="gallery"></main>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <script src="showcase-host.js"></script>
+  <script>
+    // 本页不加载 KaTeX / Mermaid。空实现只为让渲染器的公式钩子立刻结束，
+    // 不把示例里的公式画出来（这四则示例也没有公式）。
+    window.katex = window.katex || {}
+    window.renderMathInElement = window.renderMathInElement || function () {}
+  </script>
+  <script src="../patch/v6-inject.js"></script>
+  <script src="showcase-app.js"></script>
+</body>
+</html>
